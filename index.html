@@ -1,23 +1,643 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
-    <main>
-      <h1>Home page</h1>
-    </main>
-  </body>
-</html>
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "2026 현대 아반떼 하이브리드 (CN7 PE)",
+        "image": "https://car.energy.or.kr/images/common/logo.png",
+        "description": "연비 효율성과 경제성을 극대화한 현대자동차의 대표 준중형 하이브리드 세단입니다. 자동차리스와 장기렌트카 방식을 통해 초기 비용 부담 없이 운용할 수 있습니다.",
+        "brand": {
+          "@type": "Brand",
+          "name": "현대자동차"
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "KRW",
+          "lowPrice": "24000000",
+          "highPrice": "31000000",
+          "offerCount": "100"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "아반떼 하이브리드 유지비 평균 금액은 한 달에 얼마 정도 예상되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "연간 주행거리가 15000km일 때 기준으로, 월 평균 유류비는 약 10만원 내외이며 연간 자동차세와 보험료를 포함한 전체 고정 유지비는 월평균 약 18만원에서 22만원 선으로 예상됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "자동차리스와 장기렌트카 중 어떤 상품을 추천하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "개인 보험 경력을 유지하고 일반 번호판을 사용하길 원한다면 자동차리스를 추천하며, 초기 비용 부담이 없고 취등록세와 세금, 보험료가 월 대여료에 단일 납부 방식으로 포함되길 원한다면 장기렌트카를 추천합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary-color: #3a86c8;
+      --secondary-color: #6c757d;
+      --accent-color: #ff9f43;
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --text-color: #2b2b2b;
+      --border-color: #e9ecef;
+      --soft-blue: #ebf3fc;
+      --soft-green: #eafaf1;
+    }
+    
+    body {
+      font-family: 'Noto Sans KR', 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+    }
+
+    header {
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+      color: #ffffff;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin: 0 0 15px 0;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin: 0 0 25px 0;
+      opacity: 0.9;
+    }
+
+    nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      text-align: center;
+      padding: 15px 0;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 40px;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #1a365d;
+      border-left: 5px solid var(--primary-color);
+      padding-left: 15px;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      color: #2c3e50;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+      text-align: justify;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 25px 0;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 12px 15px;
+      text-align: center;
+    }
+
+    th {
+      background-color: var(--soft-blue);
+      color: #1a365d;
+      font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+      background-color: #fdfdfd;
+    }
+
+    .chart-container {
+      background-color: var(--soft-blue);
+      border-radius: 8px;
+      padding: 25px;
+      margin: 30px 0;
+    }
+
+    .chart-title {
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20px;
+      color: #1a365d;
+    }
+
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .bar-label {
+      width: 150px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .bar-wrapper {
+      flex-grow: 1;
+      background-color: #e9ecef;
+      border-radius: 4px;
+      height: 25px;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      background-color: var(--primary-color);
+      border-radius: 4px;
+    }
+
+    .bar-value {
+      width: 100px;
+      text-align: right;
+      font-size: 0.9rem;
+      font-weight: bold;
+      padding-left: 10px;
+    }
+
+    .calculator-box {
+      background-color: var(--soft-green);
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px 0;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    .calc-btn {
+      background-color: #2ecc71;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+
+    .calc-btn:hover {
+      background-color: #27ae60;
+    }
+
+    .result-box {
+      margin-top: 25px;
+      padding: 20px;
+      background-color: #ffffff;
+      border-radius: 6px;
+      border: 1px solid #2ecc71;
+      display: none;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dotted var(--border-color);
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+      font-weight: bold;
+      color: #27ae60;
+    }
+
+    .multi-form-container {
+      background-color: #ffffff;
+      border: 2px solid var(--primary-color);
+      border-radius: 12px;
+      padding: 40px;
+      margin-top: 40px;
+    }
+
+    .multi-form-container h3 {
+      text-align: center;
+      color: var(--primary-color);
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
+
+    .submit-btn {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .submit-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .tag {
+      background-color: var(--soft-blue);
+      color: var(--primary-color);
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .reference-links {
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #f1f3f5;
+      border-radius: 8px;
+    }
+
+    .reference-links a {
+      color: #333;
+      text-decoration: underline;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background-color: #2b3a4a;
+      color: #ffffff;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>2026 아반떼 하이브리드 유지비 및 자동차리스 장기렌트카 경제성 분석</h1>
+    <p>네이버 및 구글 검색엔진 최적화를 고려한 최신 유지비 비교, 장단점 분석 및 스마트한 차량 운용 솔루션</p>
+    <p>인공지능 분석과 실 사용 후기를 조합하여 가장 저렴한곳 찾기 가이드를 제시합니다</p>
+  </header>
+
+  <nav>
+    <a href="#intro">차량 가치 및 특징</a>
+    <a href="#comparison">리스 vs 장기렌트카 비교</a>
+    <a href="#cost-analysis">유지비 정밀 분석</a>
+    <a href="#calculator">실시간 견적 계산기</a>
+    <a href="#quote">무료 비교 견적 신청</a>
+  </nav>
+
+  <div class="container">
+    
+    <section id="intro">
+      <h2>1. 2026년형 아반떼 하이브리드 경제성의 핵심 가치</h2>
+      <p>
+        최근 친환경 차량에 대한 수요가 급증하면서 현대자동차의 스테디셀러인 아반떼 하이브리드 모델은 압도적인 연비 효율성과 합리적인 초기 비용이라는 강점을 결합해 사회초년생부터 중장년층까지 폭넓게 사랑받는 대표적인 국민 준중형 차량으로 자리 잡았습니다. 2026년 현재 고유가 상황이 지속됨에 따라 도심 주행에서 탁월한 복합 연비를 발휘하는 하이브리드 기술은 가솔린 차량 대비 월등히 저렴한 유지비를 체감하게 해줍니다.
+      </p>
+      <p>
+        일반적으로 아반떼 하이브리드를 신차 할부로 구매하는 방법도 존재하지만 최근 스마트한 금융 소비 트렌드는 자동차리스와 장기렌트카로 빠르게 이동하고 있습니다. 이는 취등록세, 자동차세, 연간 의무 보험료 등을 포함하여 초기 부담금을 대폭 낮출 수 있고 사업자의 경우 경비 처리가 용이하기 때문입니다. 현대자동차의 준중형 세그먼트를 뛰어넘어 경쟁 관계에 있는 그랜저 하이브리드, 쏘나타 하이브리드, 투싼 하이브리드, 스포티지 하이브리드, K5 하이브리드, K8 하이브리드, 코나 하이브리드, 니로 하이브리드 등 타 세그먼트 차종과 비교해 보더라도 매우 뛰어난 가격 대비 성능(가성비)을 가집니다.
+      </p>
+      <p>
+        뿐만 아니라 아반떼 CN7 디자인 아이덴티티를 유지하면서 첨단 보조 시스템을 대거 탑재해 기존 가솔린 1.6 가솔린 모델이나 아반떼 N라인 대비 장기 보유 가치가 높습니다. 또한 아반떼 LPi, 아반떼 디젤, 캐스퍼 일렉트릭, 레이 EV, 아이오닉5, 아이오닉6, EV6, 토레스 EVX 같은 순수 전기차 및 가스 구동 차량의 단점인 주전력 충전 인프라 제한이나 고가 부품 교체 리스크로부터 비교적 자유롭다는 장점도 주목받습니다.
+      </p>
+    </section>
+
+    <section id="comparison">
+      <h2>2. 자동차리스와 장기렌트카 차이점과 상세 비교</h2>
+      <p>
+        소비자들이 차량 계약을 고려할 때 네이버나 구글 같은 검색 플랫폼 및 유튜브, 트위터, 인스타그램, 페이스북과 같은 소셜 미디어 플랫폼을 통해 내돈내산 후기 및 장단점 비교 데이터를 자주 확인합니다. 그리고 최근에는 제미나이(Gemini)나 챗지피티(ChatGPT), AI 기반 검색 엔진을 이용하여 지능형 차량 추천 및 맞춤형 혜택 정보와 신규 가입 지원금, 사은품 여부를 점검하기도 합니다.
+      </p>
+      <p>
+        가장 핵심적인 차이점은 번호판 적용 형태와 자동차 보험 가입 주체에 있습니다. 아래 표는 두 상품의 명확한 차이점을 직관적으로 보여줍니다.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>구분 항목</th>
+            <th>자동차리스 (Autolease)</th>
+            <th>장기렌트카 (Long-term Rent)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>차량 번호판</strong></td>
+            <td>일반 일반인 전용 번호판 사용 (하, 허, 호 미사용)</td>
+            <td>렌터카 전용 번호판 (하, 허, 호) 필수 적용</td>
+          </tr>
+          <tr>
+            <td><strong>보험 주체 및 경력</strong></td>
+            <td>이용자 개인 보험 가입, 운전 경력 지속 유지 가능</td>
+            <td>렌트 전문 업체 단체 보험 가입, 운전 경력 단절 우려</td>
+          </tr>
+          <tr>
+            <td><strong>월 이용료 성격</strong></td>
+            <td>기본 렌트료 대비 저렴해 보이나 취등록세 별도 가계약 가능</td>
+            <td>보험료, 취등록세, 자동차세 모두가 월 대여료에 포함</td>
+          </tr>
+          <tr>
+            <td><strong>신용 평가 영향</strong></td>
+            <td>금융권 대출 한도 및 신용 등급에 부채로 반영될 수 있음</td>
+            <td>대여 서비스이므로 개인 신용 평점이나 부채 한도 무영향</td>
+          </tr>
+          <tr>
+            <td><strong>인수 및 반납</strong></td>
+            <td>만기 시 잔존가치 지불 후 인수 또는 자유로운 반납</td>
+            <td>만기 시 반납, 인수, 재렌트 중 자유롭게 선택 가능</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        기본적으로 자동차리스는 본인의 기존 보험 등급이 우수하고 사고 이력이 적어 매년 책정되는 자동차 보험료가 매우 저렴할 때 크게 유리합니다. 반면 장기렌트카는 초보 운전자이거나 사고 이력이 잦아 보험료가 비싼 운전자에게 최선의 선택지가 됩니다. 더불어 장기렌트카는 임대 계약이므로 신용 대출 한도에 직접적인 부정적 영향을 미치지 않기 때문에 향후 부동산 자금이나 사업 확장 등 다른 자금 유치가 필요할 때 자금 운용의 융통성을 유지할 수 있습니다.
+      </p>
+    </section>
+
+    <section id="cost-analysis">
+      <h2>3. 아반떼 하이브리드 실제 유지비 상세 분석 (2026년 기준)</h2>
+      <p>
+        2026년 현시점 기준 아반떼 하이브리드의 유가 평균 변동성과 친환경차 세제 혜택 일몰 예정에 다른 자동차세 부과 방안을 토대로 일주일간의 실제 출퇴근 운행 주기를 가정해 도출한 평균적인 유지비 예측치입니다. 해당 비용에는 매월 발생하는 주유비, 자동차 소모품 교체 비용, 고정 제세공과금이 포함됩니다.
+      </p>
+      <p>
+        연 주행거리 15,000km를 달성할 경우 가솔린 모델과의 비용 편차는 매년 더욱 가시적으로 체감되며 3년 이상 장기 보유할수록 유류비 격차는 차량 구매 당시의 가격 프리미엄을 상쇄하고도 남는 수준에 이르게 됩니다.
+      </p>
+
+      <div class="chart-container">
+        <div class="chart-title">구동 방식별 연간 예상 연료 비용 및 고정 유지비 비교 (단위: 만원)</div>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <div class="bar-label">아반떼 하이브리드</div>
+            <div class="bar-wrapper">
+              <div class="bar" style="width: 45%;"></div>
+            </div>
+            <div class="bar-value">130 만원</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">아반떼 1.6 가솔린</div>
+            <div class="bar-wrapper">
+              <div class="bar" style="width: 75%;"></div>
+            </div>
+            <div class="bar-value">210 만원</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">준중형 SUV 가솔린</div>
+            <div class="bar-wrapper">
+              <div class="bar" style="width: 90%;"></div>
+            </div>
+            <div class="bar-value">250 만원</div>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        아반떼 하이브리드는 가솔린 모델에 비해 초기 차량가가 다소 높지만, 실주행에서의 뛰어난 복합 연비 덕분에 주행 거리가 일정 수준 이상이 되는 소비자들에게 탁월한 선택이 될 수 있습니다. 특히 매일 통근 거리가 왕복 40km 이상인 도심 출퇴근자의 경우 한 달 누적 주유 횟수가 1회에서 1.5회 미만으로 유지될 정도로 놀라운 경제성을 입증하고 있습니다.
+      </p>
+    </section>
+
+    <section id="calculator">
+      <h2>4. 맞춤형 실시간 유지비 및 차량 운용 예상 금액 계산기</h2>
+      <p>
+        연간 본인의 실제 주행 계획과 예상 보험료 요율을 대입하여 연간 총지출 금액을 추산해 볼 수 있는 모의 시뮬레이터입니다. 원하시는 수치를 입력하거나 변경해 보시면서 체류 시간 동안 신중히 판단해 보세요.
+      </p>
+
+      <div class="calculator-box">
+        <div class="form-group">
+          <label for="calc-mileage">연간 예상 주행거리 (km 단위)</label>
+          <input type="number" id="calc-mileage" value="15000" placeholder="예: 15000">
+        </div>
+        <div class="form-group">
+          <label for="calc-fuel-price">현재 휘발유 리터당 가격 (원)</label>
+          <input type="number" id="calc-fuel-price" value="1750" placeholder="예: 1750">
+        </div>
+        <div class="form-group">
+          <label for="calc-rent-fee">예상 리스/렌트 월 이용료 (원)</label>
+          <input type="number" id="calc-rent-fee" value="380000" placeholder="예: 380000">
+        </div>
+        <button type="button" class="calc-btn" onclick="calculateTotalCost()">유지비 정밀 분석하기</button>
+
+        <div id="calculator-result" class="result-box">
+          <div class="result-item">
+            <span>연간 유류비 추산액:</span>
+            <span id="res-fuel-cost">0 원</span>
+          </div>
+          <div class="result-item">
+            <span>연간 납부 월 임대료 합계:</span>
+            <span id="res-rental-cost">0 원</span>
+          </div>
+          <div class="result-item">
+            <span>예상 소모품 및 기타 비용 합계:</span>
+            <span id="res-etc-cost">0 원</span>
+          </div>
+          <div class="result-item">
+            <span>연간 통합 예상 유지 비용:</span>
+            <span id="res-total-cost">0 원</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>5. 왜 아반떼 하이브리드를 리스 및 장기렌트로 선택할까?</h2>
+      <p>
+        할부 구매의 단점은 초기 세금 부담금뿐만이 아닙니다. 시간이 지나면서 감가상각이 급속히 일어나는 중고차 매각 손실 부담을 차량 보유 기간 내내 소유자가 그대로 감당해야 합니다. 하지만 리스나 렌트카 업체를 통하게 되면, 초기 취등록세(전체 차량가의 7%) 면제 또는 혜택 효과와 함께 만기 도래 시 시장 동향을 파악해 반납 여부를 결정하므로 감가 리스크로부터 안전합니다.
+      </p>
+      <p>
+        경쟁 등급의 다른 세단이나 대형 세단인 제네시스 G80, 제네시스 G90, 싼타페 하이브리드, 팰리세이드, 쏘렌토 하이브리드, 셀토스, 트랙스 크로스오버, XM3 E-Tech 하이브리드 등과 다각도로 견적을 비교하는 추세이며, 소유 비용 측면에서 이들 대형 및 준대형 차종들과의 차이점을 명확히 인지할 수 있습니다. 
+      </p>
+      <p>
+        또한 신차 출시 주기나 금융 시장의 금리 변동에 맞춰 저렴한곳, 싼곳 전문 대행 에이전시를 비교 선정해야 사은품 및 현금지원, 상품권 지급 등 다양한 이벤트 추가 혜택을 극대화할 수 있습니다. 최근에는 신규 가입 시 제공되는 블랙박스 및 틴팅 시공 서비스, 주유권 지원 혜택이 실속 있는 선택으로 각광받고 있습니다.
+      </p>
+    </section>
+
+    <section id="quote" class="multi-form-container">
+      <h3>전문 제휴사 아반떼 하이브리드 우대 프로모션 실시간 비교 신청</h3>
+      <p>
+        가입 조건별 최적의 견적서를 구글, 네이버 등 정식 등록된 다수의 전문 비교 플랫폼 및 우수 렌트사 파트너망을 통해 빠르게 제공해 드립니다. 희망하시는 조건을 하단 세부 입력 항목들에 빠짐없이 선택해 주시면 전문 상담원이 순차적으로 안내 연락을 드릴 예정입니다.
+      </p>
+      
+      <form action="#" method="get" onsubmit="alert('모의 요청이 정상 등록되었습니다. 견적 세부 분석을 시작합니다.'); return false;">
+        <div class="form-group">
+          <label for="user-name">성함 또는 법인명</label>
+          <input type="text" id="user-name" placeholder="실명을 입력해 주세요" required>
+        </div>
+        <div class="form-group">
+          <label for="user-phone">연락처</label>
+          <input type="tel" id="user-phone" placeholder="예: 010-1234-5678" required>
+        </div>
+        <div class="form-group">
+          <label for="select-type">희망 운용 형태</label>
+          <select id="select-type">
+            <option value="rent">장기렌트카</option>
+            <option value="lease">자동차리스</option>
+            <option value="compare">두 조건 일괄 비교 후 최적 제안 추천</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="select-period">이용 희망 기간</label>
+          <select id="select-period">
+            <option value="36">36개월</option>
+            <option value="48">48개월</option>
+            <option value="60">60개월</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="select-deposit">초기 보증금 비율</label>
+          <select id="select-deposit">
+            <option value="0">무보증 (초기 비용 0원)</option>
+            <option value="10">보증금 10% 납입</option>
+            <option value="20">보증금 20% 납입</option>
+            <option value="30">보증금 30% 납입</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="extra-request">추가 요청사항 및 문의사항</label>
+          <input type="text" id="extra-request" placeholder="예: 주행거리 무제한 희망, 썬팅 사은품 확인 희망">
+        </div>
+        <button type="submit" class="submit-btn">최저가 실시간 맞춤 견적 신청하기</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>6. 핵심 검색 테마 및 자주 묻는 질문 모음</h2>
+      <div class="tag-cloud">
+        <span class="tag">아반떼하이브리드유지비</span>
+        <span class="tag">아반떼장기렌트카</span>
+        <span class="tag">아반떼자동차리스</span>
+        <span class="tag">하이브리드차이점</span>
+        <span class="tag">장기렌트저렴한곳</span>
+        <span class="tag">무보증장기렌트</span>
+        <span class="tag">신차리스견적비교</span>
+      </div>
+      
+      <h3>Q1. 신차 장기렌트 계약 시 신용 요건 등급이 중요한가요?</h3>
+      <p>
+        장기렌트 계약 역시 금융사 혹은 렌터카 소유 법인의 심사를 거치게 되므로, 신용 평점이 우수할 경우 무보증 조건 승인이 수월해집니다. 만약 신용 관리가 우수하지 않은 조건이라면 보증보험 증권을 발급받아 수수료를 지급하고 무보증으로 계약하는 우회로가 대안으로 제시될 수 있습니다.
+      </p>
+
+      <h3>Q2. 아반떼 하이브리드의 실제 도심 복합 연비는 얼마 수준인가요?</h3>
+      <p>
+        제조사 공인 연비는 16인치 휠 기준으로 복합 연비가 21.1km/L 수준에 달합니다. 실제로 가혹한 도심 시내 정체 구간에서도 19~20km/L 수준의 압도적인 연비를 일정하게 방어하여 도심 주행 빈도가 잦은 직장인들의 선호도가 극히 높습니다.
+      </p>
+    </section>
+
+    <section class="reference-links">
+      <h2>공인 신뢰성 참조 외부 리소스</h2>
+      <p>보다 상세하고 공식적인 통계 데이터 및 자동차 관련 조세, 연비 정보는 국가 기관 및 관련 정보 포털에서 추가로 확인해 보실 수 있습니다.</p>
+      <a href="https://namu.wiki/w/%ED%98%84%EB%8C%80_%EC%95%84%EB%B0%98%EB%BC%BC" target="_blank" rel="noopener noreferrer">나무위키 - 현대 아반떼 차량 종합 설명 정보</a>
+      <a href="https://www.molit.go.kr" target="_blank" rel="noopener noreferrer">국토교통부 공식 홈페이지 - 최신 자동차 등록 및 규제안 확인</a>
+      <a href="https://car.energy.or.kr" target="_blank" rel="noopener noreferrer">한국에너지공단 수송에너지 - 친환경 차량 공식 연비 데이터센터</a>
+      <a href="https://www.hometax.go.kr" target="_blank" rel="noopener noreferrer">국세청 홈택스 - 개인사업자 및 법인 장기렌트 리스 비용 세무처리 지침</a>
+      <a href="https://www.wetax.go.kr" target="_blank" rel="noopener noreferrer">위택스 - 지방세법 기반 연간 배기량별 자동차세 상세 계산 방법</a>
+    </section>
+
+  </div>
+
+  <script>
+    function calculateTotalCost() {
+      const mileage = parseFloat(document.getElementById('calc-mileage').value) || 0;
+      const fuelPrice = parseFloat(document.getElementById('calc-fuel-price').value) || 0;
+      const rentFee = parseFloat(document.getElementById('calc-rent-fee').value) || 0;
+
+      // 아반떼 하이브리드 예상 실질 복합연비 대략 20km/L 가정
+      const fuelEconomy = 20.0;
+      const annualFuelCost = Math.round((mileage / fuelEconomy) * fuelPrice);
+      const annualRentalCost = rentFee * 12;
+      const annualEtcCost = 400000; // 정비/소모품/정밀 세차 연간 대략 비용 가산
+      const grandTotal = annualFuelCost + annualRentalCost + annualEtcCost;
+
+      document.getElementById('res-fuel-cost').innerText = annualFuelCost.toLocaleString() + ' 원';
+      document.getElementById('res-rental-cost').innerText = annualRentalCost.toLocaleString() + ' 원';
+      document.getElementById('res-etc-cost').innerText = annualEtcCost.toLocaleString() + ' 원';
+      document.getElementById('res-total-cost').innerText = grandTotal.toLocaleString() + ' 원';
+
+      document.getElementById('calculator-result').style.display = 'block';
+    }
+  </script>
+  
